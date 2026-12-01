@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Seu carrinho de compras - PRI">
+    <title>Carrinho - PRI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="visually-hidden-focusable skip-link">Pular para o conteúdo principal</a>
+
+    <nav class="navbar navbar-expand-lg fixed-top bg-pri-dark" role="banner" aria-label="Navegação principal">
+        <div class="container-fluid px-3 px-md-4">
+            <a class="navbar-brand d-flex align-items-center" href="../../index.html" aria-label="PRI — Início">
+                <img class="logo" src="../assets/img/ChatGPT Image 20 de ago. de 2026, 11_39_44.png" alt="">
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="navbar-nav flex-row align-items-center gap-2 d-none d-lg-flex ms-auto">
+                <a href="login.html" class="nav-link nav-action-btn text-white" id="loginLink" aria-label="Entrar na conta">Entrar</a>
+                <a href="carrinho.html" class="nav-link nav-action-btn text-white" id="cartLink" aria-label="Carrinho de compras" aria-current="page">
+                    <i class="bi bi-cart3-fill"></i> Carrinho
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-end bg-pri-dark text-white" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+        <div class="offcanvas-header border-bottom border-white-10">
+            <h5 class="offcanvas-title" id="mobileMenuLabel">Menu</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+        </div>
+        <div class="offcanvas-body p-4">
+            <div class="d-grid gap-2 mb-4">
+                <a href="login.html" class="btn btn-outline-light nav-action-btn" id="loginLinkMobile">Entrar</a>
+                <a href="carrinho.html" class="btn btn-primary nav-action-btn" id="cartLinkMobile" aria-label="Carrinho de compras" aria-current="page">
+                    <i class="bi bi-cart3 me-2"></i> Meu carrinho
+                </a>
+            </div>
+
+            <hr class="border-white-10">
+
+            <h6 class="text-uppercase text-white-50 small mb-2">Categorias</h6>
+            <nav class="d-flex flex-wrap gap-2" aria-label="Categorias">
+                <button type="button" class="btn btn-category btn-sm px-3 py-2" data-category="all" aria-pressed="true">Todas</button>
+                <button type="button" class="btn btn-category btn-sm px-3 py-2" data-category="informatica" aria-pressed="false">Informática</button>
+                <button type="button" class="btn btn-category btn-sm px-3 py-2" data-category="moda" aria-pressed="false">Moda</button>
+                <button type="button" class="btn btn-category btn-sm px-3 py-2" data-category="casa" aria-pressed="false">Casa</button>
+                <button type="button" class="btn btn-category btn-sm px-3 py-2" data-category="musica" aria-pressed="false">Música</button>
+            </nav>
+        </div>
+    </div>
+
+    <nav class="bg-pri-dark border-bottom border-white-10 d-none d-lg-block" aria-label="Categorias de produtos" style="padding: 0.5rem 0;">
+        <div class="container-fluid px-3 px-md-4">
+            <div class="overflow-auto" style="scrollbar-width: thin;">
+                <ul class="d-flex align-items-center gap-2 list-unstyled m-0 p-0" style="white-space: nowrap;">
+                    <li><button type="button" class="btn btn-category px-3 py-1 rounded-pill fw-medium small" data-category="all" aria-pressed="true">Todas</button></li>
+                    <li><button type="button" class="btn btn-category px-3 py-1 rounded-pill fw-medium small" data-category="informatica" aria-pressed="false">Informática</button></li>
+                    <li><button type="button" class="btn btn-category px-3 py-1 rounded-pill fw-medium small" data-category="moda" aria-pressed="false">Moda</button></li>
+                    <li><button type="button" class="btn btn-category px-3 py-1 rounded-pill fw-medium small" data-category="casa" aria-pressed="false">Casa</button></li>
+                    <li><button type="button" class="btn btn-category px-3 py-1 rounded-pill fw-medium small" data-category="musica" aria-pressed="false">Música</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="pt-5" style="padding-top: 60px;">
+        <div class="container py-5">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+                <div>
+                    <h1 class="h2 fw-bold text-pri-dark mb-1">Meu carrinho</h1>
+                    <p class="text-muted mb-0" id="cartSubtitle">Confira os detalhes e ajuste as quantidades.</p>
+                </div>
+                <a href="../../index.html" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i> Continuar comprando
+                </a>
+            </div>
+
+            <div class="row g-4" id="cartLayout">
+                <div class="col-12 col-lg-8" id="cartItemsSection">
+                    <div class="card border-0 shadow-sm" style="border-radius: 0.75rem; overflow: hidden;">
+                        <div class="card-header bg-white border-0 px-4 py-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+                            <h5 class="fw-bold text-pri-dark mb-0">Produtos adicionados</h5>
+                            <span class="badge bg-pri-primary text-white" id="itemCount">0 ITENS</span>
+                        </div>
+                        <div class="list-group list-group-flush" id="cartContent" role="list" aria-label="Itens do carrinho">
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm empty-state text-center d-none" id="emptyCart" style="border-radius: 0.75rem;">
+                        <div class="p-5">
+                            <div class="empty-icon mb-3" aria-hidden="true">
+                                <svg class="bi text-muted" width="64" height="64" fill="currentColor" viewBox="0 0 16 16"><path d="M3.5 1.5a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v12a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-12zM2 2.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11z"/></svg>
+                            </div>
+                            <h3 class="text-pri-dark">Seu carrinho está vazio</h3>
+                            <p class="text-muted mb-4">Explore a loja e encontre algo especial para você.</p>
+                            <a href="../../index.html" class="btn btn-primary">
+                                <i class="bi bi-bag-plus me-2"></i> Continuar comprando
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-4" id="cartSummarySection">
+                    <div class="card border-0 shadow-sm sticky-top" style="border-radius: 0.75rem; top: 80px;">
+                        <div class="card-body p-4">
+                            <span class="badge bg-pri-primary text-white mb-3">Resumo da compra</span>
+                            <h5 class="fw-bold text-pri-dark mb-4">Seu pedido</h5>
+
+                            <ul class="list-group list-group-flush mb-3" id="summaryList">
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0 border-0 py-2">
+                                    <span class="text-muted">Subtotal (<span id="subtotalCount">0</span> itens)</span>
+                                    <strong class="text-pri-dark" id="subtotalValue">R$ 0,00</strong>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0 border-0 py-2">
+                                    <span class="text-muted">Frete</span>
+                                    <strong class="text-pri-dark">A combinar</strong>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0 border-top pt-3 fw-bold fs-5">
+                                    <span class="text-pri-dark">Total</span>
+                                    <strong class="text-pri-primary" id="totalValue">R$ 0,00</strong>
+                                </li>
+                            </ul>
+
+                            <div class="d-grid gap-2">
+                                <button type="button" class="btn btn-primary btn-lg fw-semibold py-3" id="checkoutBtn" disabled>
+                                    <i class="bi bi-credit-card me-2"></i> Finalizar compra
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" id="clearCartBtn">
+                                    <i class="bi bi-trash me-2"></i> Limpar carrinho
+                                </button>
+                                <a href="../../index.html" class="btn btn-link text-pri-primary fw-semibold p-0">
+                                    <i class="bi bi-arrow-left me-1"></i> Continuar comprando
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toastContainer" aria-live="polite" aria-atomic="true" aria-label="Notificações"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="../assets/js/local.js"></script>
+    <script src="../assets/js/carrinho.js"></script>
+</body>
+</html>
