@@ -1,17 +1,19 @@
+
 <?php
 $host = getenv('DB_HOST');
 $port = getenv('DB_PORT') ?: '5432';
 $dbname = getenv('DB_NAME');
 $usuario = getenv('DB_USER');
 $senha = getenv('DB_PASSWORD');
-$endpoint = getenv('DB_ENDPOINT');
 
-if (!$host || !$dbname || !$usuario || !$senha || !$endpoint) {
+if (!$host || !$dbname || !$usuario || !$senha) {
     http_response_code(500);
-    die(json_encode(['erro' => 'Configuração do banco de dados incompleta.']));
+    die(json_encode([
+        'erro' => 'Configuração do banco de dados incompleta.'
+    ]));
 }
 
-$dsn = "pgsql:host={$host};port={$port};dbname={$dbname};sslmode=require;options='endpoint={$endpoint}'";
+$dsn = "pgsql:host={$host};port={$port};dbname={$dbname};sslmode=require";
 
 try {
     $conn = new PDO($dsn, $usuario, $senha, [
@@ -21,5 +23,7 @@ try {
 } catch (PDOException $e) {
     http_response_code(500);
     error_log('Erro de conexão com o banco: ' . $e->getMessage());
-    die(json_encode(['erro' => 'Não foi possível conectar ao banco de dados.']));
+    die(json_encode([
+        'erro' => 'Não foi possível conectar ao banco de dados.'
+    ]));
 }
